@@ -14,26 +14,26 @@ A NEXORA é um portfólio demonstrativo de produtos digitais para gestão empres
 
 | Produto | O que faz | Destaque visual |
 |---|---|---|
-| [NEXORA Gestão](ERP-Master/README.md) | ERP com visão gerencial, produtos, clientes, vendas e financeiro. | ![Gestão](NEXORA-Portfolio/assets/products/gestao.svg) |
-| [NEXORA Clientes](NEXORA-Clientes/README.md) | CRM para empresas, contatos, oportunidades e atividades comerciais. | ![Clientes](NEXORA-Portfolio/assets/products/clientes.svg) |
-| [NEXORA Atendimento](NEXORA-Atendimento/README.md) | Solicitações, prioridades e acompanhamento de suporte. | ![Atendimento](NEXORA-Portfolio/assets/products/atendimento.svg) |
-| [NEXORA Projetos](NEXORA-Projetos/README.md) | Planejamento, tarefas, prazos e entregas. | ![Projetos](NEXORA-Portfolio/assets/products/projetos.svg) |
-| [NEXORA Agenda](NEXORA-Agenda/README.md) | Agendamentos, horários e rotina de serviços. | ![Agenda](NEXORA-Portfolio/assets/products/agenda.svg) |
-| [NEXORA Financeiro](NEXORA-Financeiro/README.md) | Lançamentos, contas e fluxo de caixa. | ![Financeiro](NEXORA-Portfolio/assets/products/financeiro.svg) |
-| [NEXORA Estoque](NEXORA-Estoque/README.md) | Inventário, saldos, entradas e saídas. | ![Estoque](NEXORA-Portfolio/assets/products/estoque.svg) |
-| [NEXORA Compras](NEXORA-Compras/README.md) | Fornecedores, solicitações e pedidos de compra. | ![Compras](NEXORA-Portfolio/assets/products/compras.svg) |
-| [NEXORA Contratos](NEXORA-Contratos/README.md) | Contratos, vigências, renovações e obrigações. | ![Contratos](NEXORA-Portfolio/assets/products/contratos.svg) |
-| [NEXORA Pessoas](NEXORA-Pessoas/README.md) | Informações de equipe e rotinas de RH. | ![Pessoas](NEXORA-Portfolio/assets/products/pessoas.svg) |
-| [NEXORA Propostas](NEXORA-Propostas/README.md) | Orçamentos e propostas comerciais. | ![Propostas](NEXORA-Portfolio/assets/products/propostas.svg) |
-| [NEXORA Ativos](NEXORA-Ativos/README.md) | Patrimônio, responsáveis e manutenção. | ![Ativos](NEXORA-Portfolio/assets/products/ativos.svg) |
-| [NEXORA Serviços](NEXORA-Servicos/README.md) | Ordens de serviço e execução operacional. | ![Serviços](NEXORA-Portfolio/assets/products/servicos.svg) |
-| [NEXORA Cursos](NEXORA-Cursos/README.md) | Cursos, turmas, alunos e matrículas. | ![Cursos](NEXORA-Portfolio/assets/products/cursos.svg) |
-| [NEXORA Imóveis](NEXORA-Imoveis/README.md) | Carteira imobiliária e locações. | ![Imóveis](NEXORA-Portfolio/assets/products/imoveis.svg) |
-| [NEXORA Eventos](NEXORA-Eventos/README.md) | Eventos, inscrições e participantes. | ![Eventos](NEXORA-Portfolio/assets/products/eventos.svg) |
-| [NEXORA Marketing](NEXORA-Marketing/README.md) | Campanhas, leads e aquisição. | ![Marketing](NEXORA-Portfolio/assets/products/marketing.svg) |
-| [NEXORA Documentos](NEXORA-Documentos/README.md) | Organização documental e versões. | ![Documentos](NEXORA-Portfolio/assets/products/documentos.svg) |
-| [NEXORA Pesquisas](NEXORA-Pesquisas/README.md) | Pesquisas, feedback e satisfação. | ![Pesquisas](NEXORA-Portfolio/assets/products/pesquisas.svg) |
-| [NEXORA Indicadores](NEXORA-Indicadores/README.md) | KPIs, metas e medições. | ![Indicadores](NEXORA-Portfolio/assets/products/indicadores.svg) |
+| [NEXORA Gestão](ERP-Master/README.md) | ERP com visão gerencial, produtos, clientes, vendas e financeiro. | <img src="NEXORA-Portfolio/assets/products/gestao.svg" width="160" alt="Gestão"> |
+| [NEXORA Clientes](NEXORA-Clientes/README.md) | CRM para empresas, contatos, oportunidades e atividades comerciais. | <img src="NEXORA-Portfolio/assets/products/clientes.svg" width="160" alt="Clientes"> |
+| [NEXORA Atendimento](NEXORA-Atendimento/README.md) | Solicitações, prioridades e acompanhamento de suporte. | <img src="NEXORA-Portfolio/assets/products/atendimento.svg" width="160" alt="Atendimento"> |
+| [NEXORA Projetos](NEXORA-Projetos/README.md) | Planejamento, tarefas, prazos e entregas. | <img src="NEXORA-Portfolio/assets/products/projetos.svg" width="160" alt="Projetos"> |
+| [NEXORA Agenda](NEXORA-Agenda/README.md) | Agendamentos, horários e rotina de serviços. | <img src="NEXORA-Portfolio/assets/products/agenda.svg" width="160" alt="Agenda"> |
+| [NEXORA Financeiro](NEXORA-Financeiro/README.md) | Lançamentos, contas e fluxo de caixa. | <img src="NEXORA-Portfolio/assets/products/financeiro.svg" width="160" alt="Financeiro"> |
+| [NEXORA Estoque](NEXORA-Estoque/README.md) | Inventário, saldos, entradas e saídas. | <img src="NEXORA-Portfolio/assets/products/estoque.svg" width="160" alt="Estoque"> |
+| [NEXORA Compras](NEXORA-Compras/README.md) | Fornecedores, solicitações e pedidos de compra. | <img src="NEXORA-Portfolio/assets/products/compras.svg" width="160" alt="Compras"> |
+| [NEXORA Contratos](NEXORA-Contratos/README.md) | Contratos, vigências, renovações e obrigações. | <img src="NEXORA-Portfolio/assets/products/contratos.svg" width="160" alt="Contratos"> |
+| [NEXORA Pessoas](NEXORA-Pessoas/README.md) | Informações de equipe e rotinas de RH. | <img src="NEXORA-Portfolio/assets/products/pessoas.svg" width="160" alt="Pessoas"> |
+| [NEXORA Propostas](NEXORA-Propostas/README.md) | Orçamentos e propostas comerciais. | <img src="NEXORA-Portfolio/assets/products/propostas.svg" width="160" alt="Propostas"> |
+| [NEXORA Ativos](NEXORA-Ativos/README.md) | Patrimônio, responsáveis e manutenção. | <img src="NEXORA-Portfolio/assets/products/ativos.svg" width="160" alt="Ativos"> |
+| [NEXORA Serviços](NEXORA-Servicos/README.md) | Ordens de serviço e execução operacional. | <img src="NEXORA-Portfolio/assets/products/servicos.svg" width="160" alt="Serviços"> |
+| [NEXORA Cursos](NEXORA-Cursos/README.md) | Cursos, turmas, alunos e matrículas. | <img src="NEXORA-Portfolio/assets/products/cursos.svg" width="160" alt="Cursos"> |
+| [NEXORA Imóveis](NEXORA-Imoveis/README.md) | Carteira imobiliária e locações. | <img src="NEXORA-Portfolio/assets/products/imoveis.svg" width="160" alt="Imóveis"> |
+| [NEXORA Eventos](NEXORA-Eventos/README.md) | Eventos, inscrições e participantes. | <img src="NEXORA-Portfolio/assets/products/eventos.svg" width="160" alt="Eventos"> |
+| [NEXORA Marketing](NEXORA-Marketing/README.md) | Campanhas, leads e aquisição. | <img src="NEXORA-Portfolio/assets/products/marketing.svg" width="160" alt="Marketing"> |
+| [NEXORA Documentos](NEXORA-Documentos/README.md) | Organização documental e versões. | <img src="NEXORA-Portfolio/assets/products/documentos.svg" width="160" alt="Documentos"> |
+| [NEXORA Pesquisas](NEXORA-Pesquisas/README.md) | Pesquisas, feedback e satisfação. | <img src="NEXORA-Portfolio/assets/products/pesquisas.svg" width="160" alt="Pesquisas"> |
+| [NEXORA Indicadores](NEXORA-Indicadores/README.md) | KPIs, metas e medições. | <img src="NEXORA-Portfolio/assets/products/indicadores.svg" width="160" alt="Indicadores"> |
 
 ## Instalação rápida — Windows 11
 
