@@ -1,0 +1,4 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TABLE surveys(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),title VARCHAR(180) NOT NULL,description VARCHAR(1000) NOT NULL DEFAULT '',start_date DATE,end_date DATE,status VARCHAR(10) NOT NULL DEFAULT 'rascunho' CHECK(status IN('rascunho','ativa','encerrada')),created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),CHECK(end_date IS NULL OR start_date IS NULL OR end_date>=start_date));
+CREATE TABLE survey_responses(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),survey_id UUID NOT NULL REFERENCES surveys(id) ON DELETE CASCADE,respondent VARCHAR(160) NOT NULL DEFAULT '',rating SMALLINT NOT NULL CHECK(rating BETWEEN 0 AND 10),comment VARCHAR(1500) NOT NULL DEFAULT '',created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE INDEX survey_responses_survey_idx ON survey_responses(survey_id,created_at DESC);

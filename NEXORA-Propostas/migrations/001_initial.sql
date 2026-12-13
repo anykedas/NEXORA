@@ -1,0 +1,4 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TABLE quotes(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),quote_number VARCHAR(40) NOT NULL UNIQUE,customer VARCHAR(160) NOT NULL,email VARCHAR(254) NOT NULL DEFAULT '',reference VARCHAR(80) NOT NULL DEFAULT '',status VARCHAR(12) NOT NULL DEFAULT 'rascunho' CHECK(status IN('rascunho','enviada','aceita','recusada','cancelada')),valid_until DATE NOT NULL,notes VARCHAR(1000) NOT NULL DEFAULT '',total_cents BIGINT NOT NULL CHECK(total_cents>=0),created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE TABLE quote_items(id BIGSERIAL PRIMARY KEY,quote_id UUID NOT NULL REFERENCES quotes(id) ON DELETE CASCADE,description VARCHAR(180) NOT NULL,quantity NUMERIC(14,3) NOT NULL CHECK(quantity>0),unit_price_cents BIGINT NOT NULL CHECK(unit_price_cents>=0),line_total_cents BIGINT NOT NULL CHECK(line_total_cents>=0));
+CREATE INDEX quotes_status_date_idx ON quotes(status,created_at DESC);

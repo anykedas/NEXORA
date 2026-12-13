@@ -1,0 +1,4 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TABLE indicators(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),code VARCHAR(40) NOT NULL UNIQUE,name VARCHAR(160) NOT NULL,description VARCHAR(500) NOT NULL DEFAULT '',unit VARCHAR(30) NOT NULL,target_value NUMERIC(16,4) NOT NULL,direction VARCHAR(6) NOT NULL CHECK(direction IN('maior','menor')),owner VARCHAR(120) NOT NULL DEFAULT '',active BOOLEAN NOT NULL DEFAULT TRUE,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE TABLE indicator_measurements(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),indicator_id UUID NOT NULL REFERENCES indicators(id) ON DELETE CASCADE,period_date DATE NOT NULL,value NUMERIC(16,4) NOT NULL,notes VARCHAR(500) NOT NULL DEFAULT '',created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),UNIQUE(indicator_id,period_date));
+CREATE INDEX indicator_measurements_date_idx ON indicator_measurements(indicator_id,period_date DESC);

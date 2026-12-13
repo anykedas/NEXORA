@@ -1,0 +1,63 @@
+services:
+  erp-db:
+    image: postgres:17-alpine
+    container_name: nexora-erp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: erp_master
+      POSTGRES_USER: erp_master
+      POSTGRES_PASSWORD: ${ERP_DB_PASSWORD:?Configure ERP_DB_PASSWORD no arquivo .env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - erp_master_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp_master -d erp_master"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nexora-erp-master-app
+    restart: unless-stopped
+    init: true
+    depends_on:
+      erp-db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DEMO_MODE: "true"
+      HOST: 0.0.0.0
+      PORT: "8765"
+      LOG_LEVEL: info
+      PGHOST: erp-db
+      PGPORT: "5432"
+      PGDATABASE: erp_master
+      PGUSER: erp_master
+      PGPASSWORD: "$ERP_DB_PASSWORD"
+    ports:
+      - "127.0.0.1:8765:8765"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    stop_grace_period: 15s
+
+volumes:
+  erp_master_data:

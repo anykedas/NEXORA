@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: nexora-compras-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nexora_compras
+      POSTGRES_USER: nexora
+      POSTGRES_PASSWORD: ${COMPRAS_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - nexora_compras_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexora -d nexora_compras"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nexora-nexora-compras-app
+    restart: unless-stopped
+    init: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8772"
+      LOG_LEVEL: info
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: nexora_compras
+      PGUSER: nexora
+      PGPASSWORD: "$COMPRAS_DB_PASSWORD"
+    ports:
+      - "127.0.0.1:8772:8772"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    stop_grace_period: 15s
+
+volumes:
+  nexora_compras_data:

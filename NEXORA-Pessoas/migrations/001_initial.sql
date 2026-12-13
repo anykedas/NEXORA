@@ -1,0 +1,5 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TABLE employees(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),name VARCHAR(160) NOT NULL,email VARCHAR(254) NOT NULL UNIQUE,phone VARCHAR(40) NOT NULL DEFAULT '',department VARCHAR(100) NOT NULL,role VARCHAR(100) NOT NULL,hire_date DATE NOT NULL,status VARCHAR(12) NOT NULL DEFAULT 'ativo' CHECK(status IN('ativo','afastado','desligado')),created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE INDEX employees_department_idx ON employees(department,status);
+CREATE TABLE leave_requests(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),employee_id UUID NOT NULL REFERENCES employees(id),kind VARCHAR(12) NOT NULL CHECK(kind IN('ferias','licenca','ausencia','outro')),start_date DATE NOT NULL,end_date DATE NOT NULL,reason VARCHAR(500) NOT NULL DEFAULT '',status VARCHAR(12) NOT NULL DEFAULT 'pendente' CHECK(status IN('pendente','aprovado','rejeitado')),created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),CHECK(end_date>=start_date));
+CREATE INDEX leave_status_date_idx ON leave_requests(status,start_date);

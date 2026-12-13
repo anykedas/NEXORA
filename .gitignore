@@ -1,0 +1,38 @@
+# Secrets and local configuration
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+
+# Dependencies and generated output
+**/node_modules/
+**/npm-debug.log*
+**/coverage/
+**/dist/
+**/build/
+**/.next/
+**/.turbo/
+
+# Local data, backups and exports
+_backups/
+**/backups/
+**/*.dump
+**/*.sql.gz
+**/*.log
+**/*.tmp
+**/*.bak
+
+# Browser test profiles and temporary previews
+_edge-profile/
+_hub-preview.png
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local preparation scripts
+patch-demo-mode.ps1
+NEXORA-Portfolio/generate-assets.js
